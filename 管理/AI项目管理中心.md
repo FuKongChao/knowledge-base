@@ -7,13 +7,15 @@
 
 | 项目 | 优先级 | 当前阶段 | 状态 | 下一步 |
 |---|---|---|---|---|
+| Knowledge Agent | 高 | Day 1 环境搭建与前后端联通 | 进行中，接口待本地验收 | 完成 FastAPI 接口验证，再搭建 React 前端并联调 |
 | NEON BLOCKS | 高 | 单机 MVP 准备/开发 | 进度待核实 | 核实开发者认证、小游戏基础信息和工程状态 |
 | 猫柠会员欢迎动画 | 中 | 视频素材制作 | 进度待核实 | 确认即梦首轮生成结果，继续角色与镜头优化 |
 
-> 状态说明：本表基于截至 2026-12-22 可访问的历史摘要；“待核实”表示没有足够的新信息确认当前实际进展。
+> 状态说明：Knowledge Agent 已建立项目方案和开发步骤，开发环境已确认；本地后端代码是否运行成功尚待用户反馈。其他项目状态基于截至 2026-12-22 可访问的历史摘要，“待核实”表示没有足够的新信息确认当前实际进展。
 
 ## 项目入口
 
+- [Knowledge Agent](../projects/knowledge-agent/README.md)
 - [NEON BLOCKS](../projects/neon-blocks/README.md)
 - [猫柠直播间会员欢迎动画](../projects/maoning-membership-animation/README.md)
 - [项目总览与待办](项目总览与待办.md)
