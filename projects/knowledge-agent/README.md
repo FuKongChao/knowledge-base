@@ -9,8 +9,8 @@
 
 - [学习笔记与复习中心](学习笔记/README.md)：每次课程的原理笔记、工程验证、排错经验和复习安排。
 - [每日复习计划](学习笔记/每日复习计划.md)：每天 15～20 分钟主动回忆与间隔复习。
-
 - [规划与指导方向](规划与指导方向.md)：Agent 开发转型目标、技术选型原则、学习路线、评测与求职准备。
+- [AI 岗位面试题库](../../面试题库/README.md)：按岗位分类的面试知识、常见问题、项目深挖题和模拟面试复盘。
 - [项目 README（当前文件）](README.md)：项目目标、技术方案、实施进度和交付清单。
 
 ## 一、项目目标
@@ -103,8 +103,8 @@
 ### Day 1 当前执行状态
 - [x] 开发工具与运行环境已安装；
 - [ ] 创建后端项目并安装 FastAPI；
-- [ ] 创建 `/health` 健康检查接口；
-- [ ] 创建 `/api/chat` Mock 聊天接口；
+- [ ] 创建 /health 健康检查接口；
+- [ ] 创建 /api/chat Mock 聊天接口；
 - [ ] 在 FastAPI 文档页验证两个接口；
 - [x] 创建 React + TypeScript + Vite 前端并成功启动开发服务器（当前显示 Vite 默认欢迎页）；
 - [ ] 将默认页面改造成 Knowledge Agent 界面；
@@ -114,16 +114,15 @@
 
 ## 六、Day 1 验收标准
 
-1. 打开 `http://127.0.0.1:8000/docs` 能看到 FastAPI 文档；
-2. `GET /health` 返回成功状态；
-3. `POST /api/chat` 能接收消息并返回 `mode: "mock"`；
+1. 打开 http://127.0.0.1:8000/docs 能看到 FastAPI 文档；
+2. GET /health 返回成功状态；
+3. POST /api/chat 能接收消息并返回 mode: mock；
 4. React 页面能正常打开；
 5. 从前端发送消息，页面能显示后端返回的回复。
 
 ## 七、学习与反馈机制
 
 学习比例已确定为：**理论 40% + 实战 60%**。最终目标是能够独立设计、开发、测试和部署 Agent 系统。每次课程结束后同步维护[学习笔记与复习中心](学习笔记/README.md)，每天安排短时主动回忆，避免只完成代码而没有形成可复用知识。
-
 
 本项目按“目标 → 能力 → 习得方式 → 具体付出 → 输出 → 对比 → 总结 → 调整”的闭环推进。
 
@@ -163,38 +162,32 @@
 
 ## 十、项目目录规划
 
-```text
-knowledge-agent/
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── services/
-│   │   ├── api/
-│   │   └── schemas/
-│   ├── pyproject.toml
-│   └── .env.example
-├── frontend/
-│   ├── src/
-│   └── package.json
-├── docs/
-│   ├── architecture.md
-│   └── demo-script.md
-├── .gitignore
-└── README.md
-```
+    knowledge-agent/
+    ├── backend/
+    │   ├── app/
+    │   ├── pyproject.toml
+    │   └── .env.example
+    ├── frontend/
+    │   ├── src/
+    │   └── package.json
+    ├── docs/
+    │   ├── architecture.md
+    │   └── demo-script.md
+    ├── .gitignore
+    └── README.md
 
 目录为规划结构，随着开发推进再逐步创建，不要求第一天一次性搭完。
 
 ## 十一、2026-12-29 后端进度更新
 
 - [x] SQLAlchemy 异步引擎与 SQLite 数据库初始化验证；
-- [x] `conversations`、`messages` 表创建；
+- [x] conversations、messages 表创建；
 - [x] Conversation / Message 一对多 ORM 关系；
 - [x] FastAPI lifespan 初始化和释放数据库资源；
 - [x] 会话创建、列表、详情、删除四个路由定义并注册；
 - [x] OpenAPI 路径确认包含全部会话管理接口；
 - [x] Swagger 实测创建会话；用户确认列表和详情查询已跑通。
 
-测试会话 ID：`5015a90a-1064-4760-a9cd-2e05e258719b`。这是本轮验证数据，不应作为生产数据或永久测试夹具。
+测试会话 ID：5015a90a-1064-4760-a9cd-2e05e258719b。这是本轮验证数据，不应作为生产数据或永久测试夹具。
 
 下一步：实现消息持久化、历史上下文加载、Qwen 多轮对话，并补充级联删除测试和 pytest 自动化测试。详细原理与排错记录见[2026-12-29 学习笔记](学习笔记/2026-12-29-后端基础与会话管理.md)。
